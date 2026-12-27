@@ -11,7 +11,7 @@
 |---|---|
 | **Marka / Alternatif Adlar** | **LifeGO mobil** (`LifeGoMobile`, `LifeGO Mobil`) |
 | **Yasal Unvan** | LifeGO Mobil Teknoloji ve Araç Takip Sistemleri A.Ş. |
-| **Alan Adı (Canonical)** | `https://www.lifegomobil.com` |
+| **Alan Adı (Canonical)** | `https://lifegomobil.com` |
 | **Merkez E-posta (GSC, Bing, GA4, Lead, Dizinler)** | `lifegomobilcom@gmail.com` |
 | **Kurumsal E-posta Yönlendirme Hedefi** | `info@lifegomobil.com` → `lifegomobilcom@gmail.com` (ImprovMX ücretsiz yönlendirme) |
 | **Telefon** | `0 216 825 10 57` (`+90-216-825-1057`) |

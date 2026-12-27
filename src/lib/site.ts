@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   name: "LifeGO mobil",
   alternateNames: ["LifeGoMobile", "LifeGO Mobil"],
   legalName: "LifeGO Mobil Teknoloji ve Araç Takip Sistemleri A.Ş.",
-  domain: "https://www.lifegomobil.com",
+  domain: "https://lifegomobil.com",
   tagline: "Yeni Nesil 4G Araç Takip Cihazı, Bireysel GPS ve Akıllı Filo Yönetimi",
   description:
     "Türkiye geneli 81 ilde yetkili montaj ağıyla 4G LTE araç takip cihazı, bireysel araç takip cihazı, motor blokaj, U-ETDS uyumlu filo yönetimi ve yapay zeka destekli araç kamera sistemleri.",

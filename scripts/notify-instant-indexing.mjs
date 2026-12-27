@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const SITE_HOST = "www.lifegomobil.com";
+const SITE_HOST = "lifegomobil.com";
 const SITE_ORIGIN = `https://${SITE_HOST}`;
 const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "a7f4c92e81b04d6f9e3a5c8b2d1f7e40";
 const KEY_LOCATION = `${SITE_ORIGIN}/${INDEXNOW_KEY}.txt`;
