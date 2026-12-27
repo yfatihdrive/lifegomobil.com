@@ -17,8 +17,7 @@ import {
 import { buildWhatsappUrl } from "@/lib/site";
 import LiveFleetDemo from "@/components/LiveFleetDemo";
 
-const EXTERNAL_PANEL_URL =
-  process.env.NEXT_PUBLIC_PANEL_URL || "https://www.petamobil.com.tr/auth/login";
+const EXTERNAL_PANEL_URL = process.env.NEXT_PUBLIC_PANEL_URL || "";
 
 export default function CustomerLoginClient() {
   const [username, setUsername] = useState("");
@@ -30,19 +29,26 @@ export default function CustomerLoginClient() {
   const [forgotOpen, setForgotOpen] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("lifego_panel_user");
-      if (saved) {
-        setUsername(saved);
-        setRememberMe(true);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const saved = localStorage.getItem("lifego_panel_user");
+        if (saved) {
+          setUsername(saved);
+          setRememberMe(true);
+        }
+        const activeSession = sessionStorage.getItem("lifego_active_user");
+        if (activeSession) {
+          setLoggedInUser(activeSession);
+        }
+      } catch {
+        // ignore storage errors
       }
-      const activeSession = sessionStorage.getItem("lifego_active_user");
-      if (activeSession) {
-        setLoggedInUser(activeSession);
-      }
-    } catch {
-      // ignore storage errors
-    }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const canSubmit = username.trim().length > 0 && password.trim().length > 0;
@@ -100,15 +106,17 @@ export default function CustomerLoginClient() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={EXTERNAL_PANEL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-xl lifego-gradient-bg text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shadow-md hover:opacity-95 transition"
-              >
-                Canlı Takip Sunucusuna Bağlan
-                <ExternalLink className="w-4 h-4" />
-              </a>
+              {EXTERNAL_PANEL_URL && (
+                <a
+                  href={EXTERNAL_PANEL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-2.5 rounded-xl lifego-gradient-bg text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shadow-md hover:opacity-95 transition"
+                >
+                  Canlı Takip Sunucusuna Bağlan
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
               <button
                 type="button"
                 onClick={handleLogout}
@@ -120,21 +128,33 @@ export default function CustomerLoginClient() {
             </div>
           </div>
 
-          {/* Info banner explaining direct server handoff */}
+          {/* Info banner */}
           <div className="rounded-2xl bg-sky-50 border border-sky-200 px-5 py-3.5 text-xs sm:text-sm text-[#0B2545] flex flex-wrap items-center justify-between gap-3">
-            <span>
-              <strong>Oturum Açıldı:</strong> Aşağıda LifeGO canlı harita ve telemetri arayüzünü
-              kullanabilir veya sağ üstteki butonla doğrudan{" "}
-              <a
-                href={EXTERNAL_PANEL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline font-bold text-[#0077B6]"
-              >
-                {EXTERNAL_PANEL_URL}
-              </a>{" "}
-              sunucusuna bağlanabilirsiniz.
-            </span>
+            {EXTERNAL_PANEL_URL ? (
+              <span>
+                <strong>Oturum Açıldı:</strong> Aşağıda LifeGO canlı harita ve telemetri arayüzünü
+                kullanabilir veya sağ üstteki butonla doğrudan{" "}
+                <a
+                  href={EXTERNAL_PANEL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline font-bold text-[#0077B6]"
+                >
+                  {EXTERNAL_PANEL_URL}
+                </a>{" "}
+                sunucusuna bağlanabilirsiniz.
+              </span>
+            ) : (
+              <span>
+                <strong>LifeGO mobil Müşteri Paneli (Önizleme):</strong> Aşağıdaki canlı harita ve
+                telemetri simülasyonunu inceleyebilirsiniz. Kurumsal sunucu erişimi ve şifre
+                sıfırlama için{" "}
+                <Link href="/iletisim" className="underline font-bold text-[#0077B6]">
+                  destek ekibimizle
+                </Link>{" "}
+                iletişime geçebilirsiniz.
+              </span>
+            )}
           </div>
 
           {/* Interactive Live Fleet Panel */}
@@ -174,7 +194,7 @@ export default function CustomerLoginClient() {
         {/* LifeGO Logo */}
         <div className="flex justify-center py-3">
           <Image
-            src="/images/lifegomobil-logo.jpg"
+            src="/images/lifegomobil-logo.png"
             alt="LifeGO mobil Logo"
             width={240}
             height={60}

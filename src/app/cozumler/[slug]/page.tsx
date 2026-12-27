@@ -73,7 +73,7 @@ export default async function SectorDetailPage({
                 alt={sector.title}
                 width={700}
                 height={420}
-                className="w-full h-64 object-cover"
+                className="w-full aspect-[16/9] object-cover bg-[#0B2545]"
               />
             </div>
           </div>
@@ -109,7 +109,7 @@ export default async function SectorDetailPage({
                       alt={p.name}
                       width={400}
                       height={300}
-                      className="w-full h-44 object-cover rounded-xl bg-slate-50"
+                      className="w-full aspect-[4/3] object-contain rounded-xl bg-slate-50"
                     />
                     <div>
                       <div className="font-extrabold text-[#0B2545]">{p.shortTitle}</div>

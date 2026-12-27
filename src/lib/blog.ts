@@ -1,5 +1,6 @@
 import { BLOG_POSTS_PART1 } from "@/data/blog-posts-part1";
 import { BLOG_POSTS_PART2 } from "@/data/blog-posts-part2";
+import { BLOG_POSTS_PART3 } from "@/data/blog-posts-part3";
 
 export interface BlogImage {
   src: string;
@@ -42,6 +43,7 @@ export interface BlogPost {
 export const ALL_BLOG_POSTS: BlogPost[] = [
   ...BLOG_POSTS_PART1,
   ...BLOG_POSTS_PART2,
+  ...BLOG_POSTS_PART3,
 ].sort((a, b) => (a.publishDate < b.publishDate ? 1 : -1));
 
 /**

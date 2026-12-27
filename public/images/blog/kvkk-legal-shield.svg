@@ -50,7 +50,7 @@
   <!-- Header -->
   <rect x="48" y="38" width="180" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.12"/>
   <circle cx="68" cy="54" r="5" fill="#F7941D"/>
-  <text x="82" y="59" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">YASAL MEVZUAT & KVKK</text>
+  <text x="82" y="59" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">YASAL MEVZUAT &amp; KVKK</text>
   <text x="48" y="112" font-family="system-ui, sans-serif" font-size="30" font-weight="800" fill="#FFFFFF">6698 Sayılı KVKK ve BTK Uyumlu Araç Takip</text>
   <text x="48" y="142" font-family="system-ui, sans-serif" font-size="16" fill="#94A3B8">IMEI Kayıtlı Resmi Donanım, Şeffaf Aydınlatma ve Türkiye Veri Merkezleri</text>
   <rect x="48" y="160" width="96" height="4" rx="2" fill="url(#goGrad)"/>

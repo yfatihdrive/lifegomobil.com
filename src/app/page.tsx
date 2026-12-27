@@ -193,7 +193,7 @@ export default function HomePage() {
                     alt={product.name}
                     width={600}
                     height={450}
-                    className="w-full h-56 object-cover group-hover:scale-103 transition duration-300"
+                    className="w-full aspect-[4/3] object-contain bg-slate-50 group-hover:scale-103 transition duration-300"
                   />
                 </Link>
                 <div className="p-6 flex-1 flex flex-col justify-between gap-4">
@@ -390,7 +390,7 @@ export default function HomePage() {
                     alt={post.coverImage.alt}
                     width={640}
                     height={360}
-                    className="w-full h-48 object-cover hover:scale-103 transition duration-300"
+                    className="w-full aspect-[16/9] object-cover hover:scale-103 transition duration-300"
                   />
                 </Link>
                 <div className="p-6 flex-1 flex flex-col justify-between gap-4">

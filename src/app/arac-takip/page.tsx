@@ -27,9 +27,41 @@ export default function AracTakipPage() {
         { title: "%22'ye Varan Yakıt Tasarrufu", desc: "Rölanti süresi, hız aşımı ve rota analizleriyle filo maliyetlerini ilk aydan düşürün." },
         { title: "81 İl Yetkili Montaj", desc: "Aracın orijinal elektrik tesisatına zarar vermeden gizli ve garantili profesyonel kurulum." },
       ]}
+      comparisonTitle="Araç Takip Sistemi Modelleri Karşılaştırması"
+      comparisonHeaders={["Model", "Kurulum Tipi", "Öne Çıkan Avantaj", "Başlangıç Fiyatı"]}
+      comparisonRows={[
+        ["LG-100 Pro", "Kablolu Gizli Montaj", "Uzaktan motor blokaj, 9–90V, IP65", "2.490 ₺"],
+        ["LG-110 OBD", "10 sn Tak-Çalıştır", "Garanti dostu, DTC arıza kodu okuma", "2.190 ₺"],
+        ["LG-700 Heavy", "CAN-Bus Ağır Vasıta", "Yakıt & -40°C/+85°C soğuk zincir sensörü", "3.990 ₺ (Kurumsal)"],
+      ]}
+      suitableFor={[
+        "Şirket, KOBİ ve kurumsal satış/dağıtım filoları",
+        "Bireysel otomobilini hırsızlık ve izinsiz kullanıma karşı korumak isteyenler",
+        "Rent a car, servis ve ağır vasıta taşımacılığı işletmeleri",
+      ]}
+      notSuitableFor={[
+        "Elektrik bağlantısı olmayan konteyner ve dorseler → LG-500 Bataryalı GPS önerilir",
+        "Motosiklet ve tekne gibi özel su dayanımlı taşıtlar → LG-200 Moto / LG-300 Marine önerilir",
+      ]}
+      howToTitle="Araç Takip Sistemi Nasıl Kurulur?"
+      howToSteps={[
+        { name: "İhtiyaç Analizi", text: "Araç sayısına ve kullanım amacına göre kablolu, OBD veya bataryalı model seçilir." },
+        { name: "Hızlı Gönderim / Randevu", text: "Aynı gün ücretsiz kargo ile gönderim veya 81 il yetkili servis randevusu oluşturulur." },
+        { name: "Kurulum & Aktivasyon", text: "12 ay M2M data hattı önceden aktif edilmiş olarak cihaz monte edilir." },
+        { name: "Canlı İzleme & Rapor", text: "iOS, Android ve web panelinden canlı harita, alarm ve Excel/PDF raporlar açılır." },
+      ]}
+      relatedCategories={[
+        { label: "Kablolu Araç Takip", href: "/kablolu-arac-takip-cihazi", desc: "Motor blokajlı & CAN-Bus" },
+        { label: "Kablosuz Araç Takip", href: "/kablosuz-arac-takip-cihazi", desc: "90 gün bataryalı mıknatıslı" },
+        { label: "OBD Tak-Çalıştır", href: "/obd-arac-takip-cihazi", desc: "10 sn montajsız garanti dostu" },
+        { label: "Fiyat Hesaplayıcı", href: "/fiyat-hesapla", desc: "Yakıt tasarrufu & amortisman" },
+      ]}
       faqs={[
         { question: "Araç takip sistemi hangi araçlara takılır?", answer: "9-90V geniş voltaj desteği sayesinde tüm binek otomobiller, hafif ticari araçlar, minibüsler, otobüsler ve tır/çekici filolarıyla %100 uyumludur." },
         { question: "Aylık zorunlu taahhüt var mı?", answer: "Hayır, cihaz mülkiyeti tamamen size aittir. İlk yıl data ve yazılım ücretsiz dahildir; sonraki yıllarda uygun yıllık yenileme yapılır." },
+        { question: "2G kapanma sürecinden etkilenir mi?", answer: "Hayır. Tüm LifeGO donanımları 4G LTE Cat-1 şebekesiyle çalışır." },
+        { question: "Geçmiş rota ve hız ihlallerini görebilir miyim?", answer: "Evet. Son 365 günün rota, duraklama, kontak ve hız raporları PDF/Excel olarak alınabilir." },
+        { question: "Çoklu operatör M2M hattı ne işe yarar?", answer: "Turkcell, Vodafone ve Türk Telekom altyapılarıyla uyumlu çalışarak kırsal bölgelerde dahi yüksek kapsama sağlar." },
       ]}
     />
   );

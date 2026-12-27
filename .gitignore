@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# runtime data
+data/leads.json
+data/orders.json
+data/indexing-log.json
+
+# local reference playbooks
+kaynak/

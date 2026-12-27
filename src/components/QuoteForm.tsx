@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Send, CheckCircle2, MessageCircle } from "lucide-react";
+import { Send, CheckCircle2, MessageCircle, Loader2, AlertCircle } from "lucide-react";
 import { buildWhatsappUrl } from "@/lib/site";
 
 export default function QuoteForm({ defaultType = "Bireysel Araç Takip" }: { defaultType?: string }) {
@@ -10,21 +10,57 @@ export default function QuoteForm({ defaultType = "Bireysel Araç Takip" }: { de
   const [city, setCity] = useState("İstanbul");
   const [vehicleCount, setVehicleCount] = useState("1");
   const [serviceType, setServiceType] = useState(defaultType);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [leadId, setLeadId] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const estimatedMonthlySavings = Math.max(1, Number(vehicleCount) || 1) * 2400;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (submitting) return;
+    setErrorMessage(null);
+    setSubmitting(true);
+
+    try {
+      const res = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          city,
+          vehicleCount: Number(vehicleCount) || 1,
+          serviceType,
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; leadId?: string; error?: string };
+      if (!res.ok || !data.ok) {
+        setErrorMessage(data.error || "Talebiniz gönderilirken bir hata oluştu.");
+        return;
+      }
+      setLeadId(data.leadId || null);
+      setSubmitted(true);
+    } catch {
+      setErrorMessage("Bağlantı hatası oluştu. Lütfen tekrar deneyin veya WhatsApp üzerinden yazın.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
-    const waText = `Merhaba LifeGO mobil, ben ${name}. ${city} şehrinde ${vehicleCount} araç için ${serviceType} teklifi talep ediyorum. Tel: ${phone}`;
+    const refPart = leadId ? ` (Talep No: ${leadId})` : "";
+    const waText = `Merhaba LifeGO mobil, ben ${name}${refPart}. ${city} şehrinde ${vehicleCount} araç için ${serviceType} teklifi talep ediyorum. Tel: ${phone}`;
     return (
       <div className="rounded-3xl bg-emerald-50 border border-emerald-200 p-8 text-center space-y-4">
         <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
         <h3 className="text-2xl font-extrabold text-[#0B2545]">Talebiniz Başarıyla Alındı!</h3>
+        {leadId && (
+          <div className="inline-flex items-center px-3 py-1 rounded-full bg-white border border-emerald-200 text-xs font-mono font-bold text-emerald-700">
+            Talep Referans No: {leadId}
+          </div>
+        )}
         <p className="text-sm text-slate-600 max-w-md mx-auto">
           Uzman danışmanımız en geç <strong>15 dakika içinde</strong> sizi arayarak 81 il montaj ve
           özel fiyat teklifinizi paylaşacaktır.
@@ -40,8 +76,12 @@ export default function QuoteForm({ defaultType = "Bireysel Araç Takip" }: { de
             WhatsApp&apos;tan Hemen Hızlandır
           </a>
           <button
-            onClick={() => setSubmitted(false)}
-            className="px-5 py-3 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm"
+            type="button"
+            onClick={() => {
+              setSubmitted(false);
+              setLeadId(null);
+            }}
+            className="px-5 py-3 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm cursor-pointer"
           >
             Yeni Talep Oluştur
           </button>
@@ -61,6 +101,13 @@ export default function QuoteForm({ defaultType = "Bireysel Araç Takip" }: { de
           Aynı gün kargo ve 81 ilde yetkili montaj avantajıyla size özel fiyat çıkaralım.
         </p>
       </div>
+
+      {errorMessage && (
+        <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{errorMessage}</span>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
@@ -138,10 +185,20 @@ export default function QuoteForm({ defaultType = "Bireysel Araç Takip" }: { de
 
       <button
         type="submit"
-        className="w-full py-3.5 rounded-xl font-extrabold text-white lifego-gradient-bg shadow-lg hover:opacity-95 transition inline-flex items-center justify-center gap-2 cursor-pointer"
+        disabled={submitting}
+        className="w-full py-3.5 rounded-xl font-extrabold text-white lifego-gradient-bg shadow-lg hover:opacity-95 disabled:opacity-70 transition inline-flex items-center justify-center gap-2 cursor-pointer"
       >
-        <Send className="w-4 h-4" />
-        Ücretsiz Fiyat Teklifi &amp; Demo İste
+        {submitting ? (
+          <>
+            <Loader2 className="w-4 h-4 animate-spin" />
+            Gönderiliyor...
+          </>
+        ) : (
+          <>
+            <Send className="w-4 h-4" />
+            Ücretsiz Fiyat Teklifi &amp; Demo İste
+          </>
+        )}
       </button>
     </form>
   );

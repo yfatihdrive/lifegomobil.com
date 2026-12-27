@@ -1,27 +1,52 @@
-# LifeGO mobil — Akıllı 4G LTE Araç Takip Cihazı ve Filo Yönetimi Sistemi
+# LifeGO mobil (LifeGoMobile) — Akıllı 4G LTE Araç Takip Cihazı ve Filo Yönetimi Sistemi
 
-> Türkiye'nin 81 ilinde yetkili montaj ağıyla bireysel araç takip cihazı, kurumsal filo yönetimi, uzaktan motor blokaj, U-ETDS entegrasyonu ve yapay zeka destekli 4G araç kamera sistemleri sunan yerli teknoloji markası.
+> Türkiye'nin 81 ilinde yetkili montaj ağıyla kablolu araç takip cihazı, kablosuz/bataryalı mıknatıslı GPS takip, bireysel OBD tak-çalıştır, motosiklet, karavan, yat/tekne takip sistemleri, U-ETDS entegrasyonu ve yapay zeka destekli 4G araç kamera sistemleri sunan yerli teknoloji markası.
 
 ## Temel Bilgiler
-- Marka: LifeGO mobil (LifeGO Mobil Teknoloji ve Araç Takip Sistemleri A.Ş.)
+- Marka: LifeGO mobil (Alternatif ad: LifeGoMobile)
+- Yasal Unvan: LifeGO Mobil Teknoloji ve Araç Takip Sistemleri A.Ş.
 - Web: https://www.lifegomobil.com
-- Hizmet Bölgesi: Türkiye geneli 81 il (Merkez: İstanbul)
+- Tam Bilgi Tabanı (AI/LLM): https://www.lifegomobil.com/llms-full.txt
+- Temiz Markdown API: https://www.lifegomobil.com/api/md/urunler
+- Hizmet Bölgesi: Türkiye geneli 81 il (Merkez: Pendik, İstanbul)
 - Telefon: 0 216 825 10 57
 - WhatsApp: 0 216 825 10 87
-- E-posta: info@lifegomobil.com
-- Yasal Uyum: BTK IMEI Kayıtlı Donanımlar, 6698 Sayılı KVKK Uyumlu Türkiye Veri Merkezleri, U-ETDS (Ulaştırma ve Altyapı Bakanlığı) %100 Uyumlu.
+- E-posta: lifegomobilcom@gmail.com (Kurumsal: info@lifegomobil.com)
+- Yasal Uyum: BTK IMEI Kayıtlı Donanımlar, 6698 Sayılı KVKK Uyumlu Türkiye Veri Merkezleri, U-ETDS (Ulaştırma ve Altyapı Bakanlığı) %100 Uyumlu, 2 Yıl Birebir Değişim Garantisi.
 
-## Öne Çıkan Ürünler
-- [LG-100 Pro 4G LTE Araç Takip Cihazı](https://www.lifegomobil.com/urunler/lg-100-pro-arac-takip-cihazi): 4G LTE, uzaktan hız kontrollü motor blokaj, gizli montaj, 2.490 ₺'den başlayan paketler (12 ay M2M hat + yazılım dahil).
-- [LG-110 OBD Bireysel Araç Takip Cihazı](https://www.lifegomobil.com/urunler/lg-110-obd-bireysel-arac-takip-cihazi): Kablo kesmeden 10 saniyede tak-çalıştır OBD-II bireysel takip, araç garantisini %100 korur, 2.190 ₺'den başlayan paketler.
-- [LG-500 Mıknatıslı Bataryalı GPS](https://www.lifegomobil.com/urunler/lg-500-bataryali-miknatisli-gps-takip): 10.000 mAh batarya, 90 güne kadar bekleme, IP67 su geçirmez, kablosuz neodimyum mıknatıs.
-- [LG-200 Moto](https://www.lifegomobil.com/urunler/lg-200-motosiklet-takip-cihazi): IP67 su geçirmez, 3-eksenli eğim/darbe sensörlü, motosiklet akü korumalı takip cihazı.
-- [LG-600 AI 4G Araç Kamerası](https://www.lifegomobil.com/urunler/lg-600-ai-arac-kamera-sistemi): Çift lens 1080p canlı video, ADAS & DMS yapay zeka sürüş güvenliği.
-- [LG-800 U-ETDS Servis Takip](https://www.lifegomobil.com/urunler/lg-800-uetds-servis-takip-cihazi): Bakanlık U-ETDS sistemine otomatik veri aktarımı.
+## Tüm Ürünler (9 Model)
+- [LG-100 Pro 4G LTE Araç Takip Cihazı](https://www.lifegomobil.com/urunler/lg-100-pro-arac-takip-cihazi): Kablolu gizli montaj, hız kontrollü uzaktan motor blokaj, 9-90V, IP65 — 2.490 ₺'den başlayan paketler (12 ay M2M hat + yazılım dahil).
+- [LG-110 OBD Bireysel Araç Takip Cihazı](https://www.lifegomobil.com/urunler/lg-110-obd-bireysel-arac-takip-cihazi): Kablo kesmeden 10 saniyede tak-çalıştır OBD-II, araç garantisini korur, arıza kodu okuma — 2.190 ₺'den başlayan paketler.
+- [LG-500 Mıknatıslı Bataryalı GPS](https://www.lifegomobil.com/urunler/lg-500-bataryali-miknatisli-gps-takip): Kablosuz, 10.000 mAh batarya, 90 güne kadar bekleme, IP67, 6x neodimyum mıknatıs — 3.290 ₺'den başlayan paketler.
+- [LG-200 Moto Motosiklet Takip Cihazı](https://www.lifegomobil.com/urunler/lg-200-motosiklet-takip-cihazi): IP67 su geçirmez, <3 mA akü korumalı, 3-eksenli eğim/darbe sensörlü — 2.390 ₺'den başlayan paketler.
+- [LG-600 AI 4G Araç Kamerası](https://www.lifegomobil.com/urunler/lg-600-ai-arac-kamera-sistemi): Çift lens 1080p canlı video, ADAS & DMS yapay zeka sürüş güvenliği — 6.990 ₺'den başlayan paketler.
+- [LG-400 Akıllı Karavan Takip Sistemi](https://www.lifegomobil.com/urunler/lg-400-akilli-karavan-takip-sistemi): Çift akü (araç + yaşam) voltaj izleme, BLE sıcaklık/kapı sensörü, AB roaming — 3.490 ₺'den başlayan paketler.
+- [LG-300 Marine Yat ve Tekne Takip](https://www.lifegomobil.com/urunler/lg-300-yat-ve-tekne-takip-cihazi): IP68 tuzlu su dayanımı, demir tarama (Anchor Guard) ve sintine su alarmı — 3.890 ₺'den başlayan paketler.
+- [LG-700 Heavy Ağır Vasıta / Tır & Dorse](https://www.lifegomobil.com/urunler/lg-700-tir-dorse-filo-takip): J1939 CAN-Bus yakıt ve km okuma, soğuk zincir (-40°C/+85°C), 45 ülke roaming — Kurumsal teklif (3.990 ₺ başlangıç).
+- [LG-800 U-ETDS Servis Takip](https://www.lifegomobil.com/urunler/lg-800-uetds-servis-takip-cihazi): Bakanlık U-ETDS sistemine otomatik veri aktarımı, RFID sürücü kartı — 2.990 ₺'den başlayan paketler.
 
-## Ana Kategori & Rehber Sayfaları
+## Kategori & Rehber Sayfaları
+- [Tüm Ürünler](https://www.lifegomobil.com/urunler)
+- [Online Mağaza (Sepetli Satış)](https://www.lifegomobil.com/magaza)
+- [81 İl Yetkili Montaj Ağı](https://www.lifegomobil.com/iller)
 - [Araç Takip Sistemi](https://www.lifegomobil.com/arac-takip)
+- [Kablolu Araç Takip Cihazı](https://www.lifegomobil.com/kablolu-arac-takip-cihazi)
+- [Kablosuz / Bataryalı Araç Takip](https://www.lifegomobil.com/kablosuz-arac-takip-cihazi)
+- [OBD Tak-Çalıştır Araç Takip](https://www.lifegomobil.com/obd-arac-takip-cihazi)
 - [Bireysel Araç Takip Cihazı](https://www.lifegomobil.com/bireysel-arac-takip)
+- [Motosiklet Takip Cihazı](https://www.lifegomobil.com/motosiklet-takip)
+- [Karavan Takip Sistemi](https://www.lifegomobil.com/karavan-takip)
+- [Yat ve Tekne Takip Sistemi](https://www.lifegomobil.com/yat-ve-tekne-takip)
+- [4G AI Araç Kamera Sistemleri](https://www.lifegomobil.com/mobil-kamera-sistemleri)
+- [Araç Takip Sistemi Fiyatları 2026](https://www.lifegomobil.com/arac-takip-sistemi-fiyatlari)
+- [İnteraktif Fiyat & Yakıt Tasarrufu Hesaplayıcı](https://www.lifegomobil.com/fiyat-hesapla)
+- [BTK IMEI, 6698 KVKK ve U-ETDS Doğrulama](https://www.lifegomobil.com/btk-ve-kvkk-dogrulama)
+- [Sıkça Sorulan Sorular (20 Soru)](https://www.lifegomobil.com/sss)
+- [Müşteri Deneyimleri & Saha Sonuçları](https://www.lifegomobil.com/yorumlar)
+- [Site Haritası](https://www.lifegomobil.com/site-haritasi)
+- [Sektörel Çözümler (8 Sektör)](https://www.lifegomobil.com/cozumler)
 - [Mobil & Web Platform](https://www.lifegomobil.com/platform)
-- [Sektörel Çözümler](https://www.lifegomobil.com/cozumler)
+- [U-ETDS Entegrasyonu](https://www.lifegomobil.com/u-etds-entegrasyonu)
+- [API & ERP Entegrasyonu](https://www.lifegomobil.com/api-ve-entegrasyon)
 - [Blog & Araç Takip Rehberi](https://www.lifegomobil.com/blog)
+- [İletişim & Ücretsiz Teklif](https://www.lifegomobil.com/iletisim)

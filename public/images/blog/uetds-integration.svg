@@ -52,7 +52,7 @@
   <circle cx="68" cy="54" r="5" fill="#F7941D"/>
   <text x="82" y="59" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">RESMİ ENTEGRASYON</text>
   <text x="48" y="112" font-family="system-ui, sans-serif" font-size="30" font-weight="800" fill="#FFFFFF">U-ETDS Otomatik Veri Aktarım Sistemi</text>
-  <text x="48" y="142" font-family="system-ui, sans-serif" font-size="16" fill="#94A3B8">Ulaştırma ve Altyapı Bakanlığı Mevzuatına %100 Uyumlu Servis & Lojistik Takibi</text>
+  <text x="48" y="142" font-family="system-ui, sans-serif" font-size="16" fill="#94A3B8">Ulaştırma ve Altyapı Bakanlığı Mevzuatına %100 Uyumlu Servis &amp; Lojistik Takibi</text>
   <rect x="48" y="160" width="96" height="4" rx="2" fill="url(#goGrad)"/>
   
       <g font-family="system-ui, sans-serif">

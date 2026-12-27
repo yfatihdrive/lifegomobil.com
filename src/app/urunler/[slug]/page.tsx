@@ -4,9 +4,17 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CheckCircle2, ShieldCheck, Phone, MessageCircle, ArrowLeft } from "lucide-react";
 import { PRODUCTS, getProductBySlug } from "@/data/products";
-import { SITE_CONFIG, buildWhatsappUrl, getBreadcrumbJsonLd, getFaqJsonLd } from "@/lib/site";
+import {
+  SITE_CONFIG,
+  buildWhatsappUrl,
+  getBreadcrumbJsonLd,
+  getFaqJsonLd,
+  getOfferComplianceFields,
+} from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import QuoteForm from "@/components/QuoteForm";
+import ProductGalleryClient from "@/components/ProductGalleryClient";
+import AddToCartButton from "@/components/AddToCartButton";
 
 export async function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -42,13 +50,19 @@ export default async function ProductDetailPage({
   const product = getProductBySlug(slug);
   if (!product) notFound();
 
+  const productImages = Array.from(
+    new Set([product.image, ...product.gallery])
+  ).map((img) => `${SITE_CONFIG.domain}${img}`);
+
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    image: `${SITE_CONFIG.domain}${product.image}`,
+    image: productImages,
     description: product.description,
     sku: product.code,
+    mpn: product.code,
+    category: product.categoryLabel,
     brand: { "@type": "Brand", name: SITE_CONFIG.name },
     offers: {
       "@type": "Offer",
@@ -57,6 +71,7 @@ export default async function ProductDetailPage({
       price: product.priceNumeric,
       availability: "https://schema.org/InStock",
       seller: { "@type": "Organization", name: SITE_CONFIG.legalName },
+      ...getOfferComplianceFields(),
     },
   };
 
@@ -85,33 +100,11 @@ export default async function ProductDetailPage({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Images */}
-            <div className="lg:col-span-6 space-y-4">
-              <div className="rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-sm">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  width={800}
-                  height={600}
-                  priority
-                  className="w-full h-auto object-cover"
-                />
-              </div>
-              <div className="grid grid-cols-3 gap-3">
-                {product.gallery.map((img, i) => (
-                  <div
-                    key={i}
-                    className="rounded-2xl overflow-hidden border border-slate-200 bg-white"
-                  >
-                    <Image
-                      src={img}
-                      alt={`${product.name} görsel ${i + 1}`}
-                      width={300}
-                      height={200}
-                      className="w-full h-24 object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
+            <div className="lg:col-span-6">
+              <ProductGalleryClient
+                productName={product.name}
+                images={[product.image, ...product.gallery]}
+              />
             </div>
 
             {/* Info */}
@@ -151,18 +144,25 @@ export default async function ProductDetailPage({
               </div>
 
               <div className="flex flex-wrap gap-3 pt-2">
+                <AddToCartButton slug={product.slug} size="lg" />
+                <AddToCartButton
+                  slug={product.slug}
+                  label="Hemen Satın Al"
+                  redirectToCheckout
+                  size="lg"
+                />
                 <a
                   href={buildWhatsappUrl(`Merhaba, ${product.name} (${product.code}) için fiyat ve montaj bilgisi almak istiyorum.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm inline-flex items-center gap-2 transition"
+                  className="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm inline-flex items-center gap-2 transition"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  WhatsApp&apos;tan Sipariş / Teklif
+                  WhatsApp
                 </a>
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  className="px-6 py-3.5 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white font-bold text-sm inline-flex items-center gap-2 transition"
+                  className="px-5 py-3.5 rounded-xl bg-white border border-slate-200 hover:border-[#00B4D8] text-[#0B2545] font-bold text-sm inline-flex items-center gap-2 transition"
                 >
                   <Phone className="w-4 h-4 text-[#F7941D]" />
                   {SITE_CONFIG.phoneDisplay}
@@ -234,7 +234,7 @@ export default async function ProductDetailPage({
                   alt={p.name}
                   width={100}
                   height={75}
-                  className="w-20 h-16 rounded-xl object-cover shrink-0"
+                  className="w-20 h-16 rounded-xl object-contain bg-slate-50 shrink-0"
                 />
                 <div>
                   <div className="font-extrabold text-sm text-[#0B2545]">{p.shortTitle}</div>

@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="space-y-4">
             <div className="inline-block bg-white rounded-xl px-4 py-2.5 shadow-sm">
               <Image
-                src="/images/lifegomobil-logo.jpg"
+                src="/images/lifegomobil-logo.png"
                 alt="LifeGO mobil Logo"
                 width={190}
                 height={47}
@@ -37,18 +37,33 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
+                <Link href="/magaza" className="hover:text-[#F7941D] font-bold transition">
+                  Online Mağaza (Satın Al)
+                </Link>
+              </li>
+              <li>
                 <Link href="/arac-takip" className="hover:text-[#00B4D8] transition">
                   Araç Takip Cihazı
                 </Link>
               </li>
               <li>
-                <Link href="/bireysel-arac-takip" className="hover:text-[#00B4D8] transition">
-                  Bireysel Araç Takip Cihazı
+                <Link href="/kablolu-arac-takip-cihazi" className="hover:text-[#00B4D8] transition">
+                  Kablolu Araç Takip Cihazı
                 </Link>
               </li>
               <li>
-                <Link href="/urunler/lg-110-obd-bireysel-arac-takip-cihazi" className="hover:text-[#00B4D8] transition">
+                <Link href="/kablosuz-arac-takip-cihazi" className="hover:text-[#00B4D8] transition">
+                  Kablosuz / Bataryalı Takip
+                </Link>
+              </li>
+              <li>
+                <Link href="/obd-arac-takip-cihazi" className="hover:text-[#00B4D8] transition">
                   OBD Tak-Çalıştır Cihaz (LG-110)
+                </Link>
+              </li>
+              <li>
+                <Link href="/bireysel-arac-takip" className="hover:text-[#00B4D8] transition">
+                  Bireysel Araç Takip Cihazı
                 </Link>
               </li>
               <li>
@@ -108,6 +123,36 @@ export default function Footer() {
               <li>
                 <Link href="/api-ve-entegrasyon" className="hover:text-[#00B4D8] transition">
                   API &amp; ERP Web Servisleri
+                </Link>
+              </li>
+              <li>
+                <Link href="/arac-takip-sistemi-fiyatlari" className="hover:text-[#F7941D] font-semibold transition">
+                  2026 Fiyat Listesi
+                </Link>
+              </li>
+              <li>
+                <Link href="/fiyat-hesapla" className="hover:text-[#F7941D] transition">
+                  Fiyat &amp; Tasarruf Hesaplayıcı
+                </Link>
+              </li>
+              <li>
+                <Link href="/btk-ve-kvkk-dogrulama" className="hover:text-[#00B4D8] transition">
+                  BTK &amp; KVKK Doğrulama
+                </Link>
+              </li>
+              <li>
+                <Link href="/sss" className="hover:text-[#00B4D8] transition">
+                  Sıkça Sorulan Sorular
+                </Link>
+              </li>
+              <li>
+                <Link href="/iller" className="hover:text-[#00B4D8] transition">
+                  81 İl Yetkili Montaj Ağı
+                </Link>
+              </li>
+              <li>
+                <Link href="/yorumlar" className="hover:text-[#00B4D8] transition">
+                  Müşteri Deneyimleri
                 </Link>
               </li>
               <li>
@@ -182,8 +227,11 @@ export default function Footer() {
             <Link href="/kullanim-kosullari" className="hover:text-white transition">
               Kullanım Koşulları
             </Link>
+            <Link href="/site-haritasi" className="hover:text-white transition">
+              Site Haritası
+            </Link>
             <Link href="/sitemap.xml" className="hover:text-white transition">
-              Sitemap
+              XML Sitemap
             </Link>
             <Link href="/feed.xml" className="hover:text-white transition">
               RSS

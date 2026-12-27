@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Gauge, KeyRound, Thermometer, MapPin, Radio } from "lucide-react";
 
 interface AnimatedVehicle {
@@ -256,9 +257,12 @@ export default function TurkeyLiveFleetMap() {
           {/* Responsive Aspect Ratio Box matching 1280 x 620 */}
           <div className="relative w-full aspect-[16/9] sm:aspect-[1280/620] overflow-hidden select-none">
             {/* Local Dark Turkey Satellite + Highway Map (Zero API Key, Pixel-Aligned Web Mercator) */}
-            <img
+            <Image
               src="/images/turkey-dark-map.jpg"
               alt="Türkiye Canlı Araç Takip Haritası"
+              width={MAP_WIDTH}
+              height={MAP_HEIGHT}
+              priority
               draggable={false}
               style={{
                 position: "absolute",

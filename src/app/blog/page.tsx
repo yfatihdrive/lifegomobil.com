@@ -95,7 +95,7 @@ export default function BlogIndexPage() {
                     alt={post.coverImage.alt}
                     width={640}
                     height={360}
-                    className="w-full h-52 object-cover hover:scale-103 transition duration-300"
+                    className="w-full aspect-[16/9] object-cover hover:scale-103 transition duration-300"
                   />
                 </Link>
                 <div className="p-6 flex-1 flex flex-col justify-between gap-4">

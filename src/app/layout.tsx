@@ -5,6 +5,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import JsonLd from "@/components/JsonLd";
+import AnalyticsEvents from "@/components/AnalyticsEvents";
+import { CartProvider } from "@/context/CartContext";
+import CartDrawer from "@/components/CartDrawer";
+import AiAssistantWidget from "@/components/AiAssistantWidget";
 import {
   SITE_CONFIG,
   getOrganizationJsonLd,
@@ -38,7 +42,13 @@ export const metadata: Metadata = {
     languages: {
       "tr-TR": "/",
     },
+    types: {
+      "application/rss+xml": [{ url: "/feed.xml", title: "LifeGO mobil Blog RSS" }],
+    },
   },
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+    : undefined,
   openGraph: {
     type: "website",
     locale: "tr_TR",
@@ -93,10 +103,15 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-white text-[#0B2545]">
         <JsonLd data={getOrganizationJsonLd()} />
         <JsonLd data={getWebsiteJsonLd()} />
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <WhatsAppFloat />
+        <CartProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <CartDrawer />
+          <AiAssistantWidget />
+          <WhatsAppFloat />
+        </CartProvider>
+        <AnalyticsEvents />
       </body>
     </html>
   );

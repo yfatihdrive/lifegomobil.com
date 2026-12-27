@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ShieldCheck, MapPin, Award, Users, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Hakkımızda | LifeGO mobil Araç Takip ve IoT Teknolojileri",
+  title: "Hakkımızda — Yerli 4G Araç Takip ve IoT Teknolojileri",
   description:
     "LifeGO mobil hakkında: Türkiye'nin 81 ilinde 4G LTE araç takip cihazı, bireysel GPS ve kurumsal filo yönetimi sunan yerli teknoloji markası.",
   alternates: { canonical: "/hakkimizda" },

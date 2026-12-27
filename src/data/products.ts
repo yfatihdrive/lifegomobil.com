@@ -18,6 +18,8 @@ export interface ProductItem {
   gallery: string[];
   priceLabel: string;
   priceNumeric: number;
+  inStock?: boolean;
+  shippingLabel?: string;
   summary: string;
   description: string;
   highlights: string[];
@@ -35,14 +37,17 @@ export const PRODUCTS: ProductItem[] = [
     category: "arac-takip",
     categoryLabel: "Araç Takip Cihazı",
     badge: "En Çok Tercih Edilen",
-    image: "/images/products/lg-100-pro.svg",
+    image: "/images/products/kablolu-arac-takip-lg100.jpg",
     gallery: [
+      "/images/products/kablolu-arac-takip-lg100.jpg",
       "/images/products/lg-100-pro.svg",
       "/images/mobile-app-mockup.jpg",
       "/images/blog/motor-blokaj-flow.svg",
     ],
     priceLabel: "2.490 ₺'den başlayan paketler",
     priceNumeric: 2490,
+    inStock: true,
+    shippingLabel: "Ücretsiz Kargo • 12 Ay M2M Dahil",
     summary:
       "Bireysel otomobiller ve ticari filolar için 4G LTE destekli, uzaktan motor blokajlı, gizli montaj uyumlu yeni nesil GPS araç takip cihazı.",
     description:
@@ -91,14 +96,17 @@ export const PRODUCTS: ProductItem[] = [
     category: "bireysel",
     categoryLabel: "Bireysel Araç Takip",
     badge: "10 Saniyede Kurulum",
-    image: "/images/products/lg-110-obd.svg",
+    image: "/images/products/obd-arac-takip-lg110.jpg",
     gallery: [
+      "/images/products/obd-arac-takip-lg110.jpg",
       "/images/products/lg-110-obd.svg",
       "/images/blog/obd-install-diagram.svg",
       "/images/mobile-app-mockup.jpg",
     ],
     priceLabel: "2.190 ₺'den başlayan paketler",
     priceNumeric: 2190,
+    inStock: true,
+    shippingLabel: "Ücretsiz Kargo • 12 Ay M2M Dahil",
     summary:
       "Kablo kesmeden, servis beklemeden doğrudan aracın OBD-II soketine takılan en pratik bireysel araç takip cihazı.",
     description:
@@ -144,14 +152,17 @@ export const PRODUCTS: ProductItem[] = [
     category: "bataryali",
     categoryLabel: "Bataryalı & Kablosuz",
     badge: "90 Gün Bekleme",
-    image: "/images/products/lg-500-magnetic.svg",
+    image: "/images/products/kablosuz-bataryali-gps-lg500.jpg",
     gallery: [
+      "/images/products/kablosuz-bataryali-gps-lg500.jpg",
       "/images/products/lg-500-magnetic.svg",
       "/images/blog/obd-install-diagram.svg",
       "/images/mobile-app-mockup.jpg",
     ],
     priceLabel: "3.290 ₺'den başlayan paketler",
     priceNumeric: 3290,
+    inStock: true,
+    shippingLabel: "Ücretsiz Kargo • 12 Ay M2M Dahil",
     summary:
       "10.000 mAh endüstriyel batarya, güçlü neodimyum mıknatıs ve IP67 su geçirmez kasasıyla kablosuz, montajsız gizli takip çözümü.",
     description:
@@ -192,14 +203,17 @@ export const PRODUCTS: ProductItem[] = [
     category: "motosiklet",
     categoryLabel: "Motosiklet Takip",
     badge: "Akü Korumalı",
-    image: "/images/products/lg-200-moto.svg",
+    image: "/images/products/motosiklet-takip-lg200.jpg",
     gallery: [
+      "/images/products/motosiklet-takip-lg200.jpg",
       "/images/products/lg-200-moto.svg",
       "/images/mobile-app-mockup.jpg",
       "/images/blog/motor-blokaj-flow.svg",
     ],
     priceLabel: "2.390 ₺'den başlayan paketler",
     priceNumeric: 2390,
+    inStock: true,
+    shippingLabel: "Ücretsiz Kargo • 12 Ay M2M Dahil",
     summary:
       "Motosiklet, scooter ve ATV'ler için özel ultra düşük akım tüketimli, IP67 su geçirmez, darbe ve eğim sensörlü GPS takip cihazı.",
     description:
@@ -239,14 +253,17 @@ export const PRODUCTS: ProductItem[] = [
     category: "kamera",
     categoryLabel: "Mobil Kamera Sistemleri",
     badge: "Yapay Zeka ADAS/DMS",
-    image: "/images/products/lg-600-ai-cam.svg",
+    image: "/images/products/arac-kamera-lg600-ai.jpg",
     gallery: [
+      "/images/products/arac-kamera-lg600-ai.jpg",
       "/images/products/lg-600-ai-cam.svg",
       "/images/hero-fleet-dashboard.jpg",
       "/images/sector-logistics-fleet.jpg",
     ],
     priceLabel: "6.990 ₺'den başlayan paketler",
     priceNumeric: 6990,
+    inStock: true,
+    shippingLabel: "Ücretsiz Kargo • 12 Ay M2M Dahil",
     summary:
       "Yol ve kabin içi çift 1080p Full HD kamera, 4G canlı video izleme, yorgunluk/dikkat dağınıklığı tespiti (DMS) ve çarpışma uyarısı (ADAS).",
     description:
@@ -286,14 +303,17 @@ export const PRODUCTS: ProductItem[] = [
     category: "karavan",
     categoryLabel: "Karavan Takip",
     badge: "Yaşam Aküsü İzleme",
-    image: "/images/products/lg-400-caravan.svg",
+    image: "/images/products/karavan-takip-lg400.jpg",
     gallery: [
+      "/images/products/karavan-takip-lg400.jpg",
       "/images/products/lg-400-caravan.svg",
       "/images/mobile-app-mockup.jpg",
       "/images/blog/gps-architecture.svg",
     ],
     priceLabel: "3.490 ₺'den başlayan paketler",
     priceNumeric: 3490,
+    inStock: true,
+    shippingLabel: "Ücretsiz Kargo • 12 Ay M2M Dahil",
     summary:
       "Motokaravan ve çekme karavanlar için GPS güvenlik, yaşam aküsü/solar voltaj izleme, kapı/hareket sensörü ve Avrupa roaming desteği.",
     description:
@@ -331,14 +351,17 @@ export const PRODUCTS: ProductItem[] = [
     category: "yat-tekne",
     categoryLabel: "Yat & Tekne Takip",
     badge: "IP68 Deniz Dayanımı",
-    image: "/images/products/lg-300-marine.svg",
+    image: "/images/products/tekne-yat-takip-lg300.jpg",
     gallery: [
+      "/images/products/tekne-yat-takip-lg300.jpg",
       "/images/products/lg-300-marine.svg",
       "/images/mobile-app-mockup.jpg",
       "/images/blog/gps-architecture.svg",
     ],
     priceLabel: "3.890 ₺'den başlayan paketler",
     priceNumeric: 3890,
+    inStock: true,
+    shippingLabel: "Ücretsiz Kargo • 12 Ay M2M Dahil",
     summary:
       "Tuzlu su ve neme tam dayanıklı IP68 gövde, akıllı demir tarama alarmı, sintine su sensörü ve akü izleme özellikli deniz takip sistemi.",
     description:
@@ -376,14 +399,17 @@ export const PRODUCTS: ProductItem[] = [
     category: "kurumsal",
     categoryLabel: "Lojistik & Ağır Vasıta",
     badge: "CAN-Bus & Yakıt",
-    image: "/images/products/lg-700-heavy.svg",
+    image: "/images/products/tir-filo-takip-lg700.jpg",
     gallery: [
+      "/images/products/tir-filo-takip-lg700.jpg",
       "/images/products/lg-700-heavy.svg",
       "/images/sector-logistics-fleet.jpg",
       "/images/blog/pricing-comparison.svg",
     ],
     priceLabel: "Kurumsal Filo Özel Teklif",
     priceNumeric: 3990,
+    inStock: true,
+    shippingLabel: "Ücretsiz Kargo • 12 Ay M2M Dahil",
     summary:
       "J1939 CAN-Bus yakıt ve kilometre okuma, soğuk zincir sıcaklık sensörü, kapı sensörü ve uluslararası lojistik roaming desteği.",
     description:
@@ -421,14 +447,17 @@ export const PRODUCTS: ProductItem[] = [
     category: "kurumsal",
     categoryLabel: "U-ETDS & Servis Takip",
     badge: "Resmi U-ETDS Onaylı",
-    image: "/images/products/lg-800-uetds.svg",
+    image: "/images/products/uetds-servis-takip-lg800.jpg",
     gallery: [
+      "/images/products/uetds-servis-takip-lg800.jpg",
       "/images/products/lg-800-uetds.svg",
       "/images/blog/uetds-integration.svg",
       "/images/sector-logistics-fleet.jpg",
     ],
     priceLabel: "2.990 ₺'den başlayan paketler",
     priceNumeric: 2990,
+    inStock: true,
+    shippingLabel: "Ücretsiz Kargo • 12 Ay M2M Dahil",
     summary:
       "Ulaştırma ve Altyapı Bakanlığı U-ETDS sistemine otomatik, hatasız ve kesintisiz konum/sefer bildirimi yapan kurumsal takip çözümü.",
     description:
