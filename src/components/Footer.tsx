@@ -10,13 +10,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
           {/* Brand */}
           <div className="space-y-4">
-            <div className="inline-block bg-white rounded-xl px-4 py-2.5 shadow-sm">
+            <div className="inline-block bg-[#0B2545]/80 border border-white/10 rounded-xl px-4 py-2 shadow-sm">
               <Image
                 src="/images/lifegomobil-logo.png"
                 alt="LifeGO mobil Logo"
-                width={190}
-                height={47}
-                className="h-10 w-auto object-contain"
+                width={220}
+                height={80}
+                className="h-11 w-auto object-contain"
               />
             </div>
             <p className="text-sm text-slate-400 leading-relaxed">

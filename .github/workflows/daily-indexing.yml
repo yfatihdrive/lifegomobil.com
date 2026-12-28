@@ -1,0 +1,24 @@
+name: Daily Instant Indexing (IndexNow & WebSub)
+
+on:
+  schedule:
+    # Her gün 06:15 UTC = 09:15 Europe/Istanbul
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  notify-indexing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run IndexNow & Google WebSub notifier
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/notify-instant-indexing.mjs

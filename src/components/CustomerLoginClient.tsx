@@ -196,10 +196,10 @@ export default function CustomerLoginClient() {
           <Image
             src="/images/lifegomobil-logo.png"
             alt="LifeGO mobil Logo"
-            width={240}
-            height={60}
+            width={220}
+            height={80}
             priority
-            className="h-13 w-auto object-contain"
+            className="h-14 w-auto object-contain"
           />
         </div>
 

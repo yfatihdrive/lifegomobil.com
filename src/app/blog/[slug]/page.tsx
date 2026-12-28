@@ -10,17 +10,27 @@ import {
   Link2,
   Sparkles,
   CheckCircle2,
+  Calculator,
+  ShoppingBag,
+  MapPin,
+  PlayCircle,
+  Users,
+  Smartphone,
 } from "lucide-react";
 import {
   getBlogPostBySlug,
   getPublishedPosts,
   isPostPublished,
   formatTurkishDate,
+  formatTurkishDateTime,
+  getPostPublishIso,
+  getPostPublishTimestamp,
   estimateWordCount,
 } from "@/lib/blog";
 import { SITE_CONFIG, getBreadcrumbJsonLd, getFaqJsonLd } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import QuoteForm from "@/components/QuoteForm";
+import RichTextParagraph from "@/components/RichTextParagraph";
 
 export const dynamic = "force-dynamic";
 
@@ -45,7 +55,7 @@ export async function generateMetadata({
       type: "article",
       title: post.metaTitle,
       description: post.metaDescription,
-      publishedTime: `${post.publishDate}T00:00:00+03:00`,
+      publishedTime: getPostPublishIso(post),
       authors: [post.author],
       images: [{ url: post.coverImage.src, alt: post.coverImage.alt }],
     },
@@ -100,9 +110,24 @@ export default async function BlogDetailPage({
   }
 
   const wordCount = estimateWordCount(post);
+  const usedHrefs = new Set<string>();
+  const postKeywordsLower = new Set(post.keywords.map((k) => k.toLocaleLowerCase("tr-TR")));
   const relatedPosts = getPublishedPosts()
     .filter((p) => p.slug !== post.slug)
-    .slice(0, 3);
+    .map((candidate) => {
+      const categoryScore = candidate.category === post.category ? 3 : 0;
+      const keywordOverlap = candidate.keywords.filter((k) =>
+        postKeywordsLower.has(k.toLocaleLowerCase("tr-TR"))
+      ).length;
+      return { post: candidate, score: categoryScore + keywordOverlap };
+    })
+    .sort((a, b) =>
+      b.score !== a.score
+        ? b.score - a.score
+        : getPostPublishTimestamp(b.post) - getPostPublishTimestamp(a.post)
+    )
+    .slice(0, 3)
+    .map((item) => item.post);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -115,8 +140,8 @@ export default async function BlogDetailPage({
         .filter((s) => s.image)
         .map((s) => `${SITE_CONFIG.domain}${s.image!.src}`),
     ],
-    datePublished: `${post.publishDate}T00:00:00+03:00`,
-    dateModified: `${post.publishDate}T00:00:00+03:00`,
+    datePublished: getPostPublishIso(post),
+    dateModified: getPostPublishIso(post),
     author: { "@type": "Organization", name: post.author },
     publisher: {
       "@type": "Organization",
@@ -129,9 +154,36 @@ export default async function BlogDetailPage({
     mainEntityOfPage: `${SITE_CONFIG.domain}/blog/${post.slug}`,
   };
 
+  const videoJsonLd = post.video
+    ? {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: post.video.title,
+        description: post.video.description,
+        thumbnailUrl: [
+          post.video.poster.startsWith("http")
+            ? post.video.poster
+            : `${SITE_CONFIG.domain}${post.video.poster}`,
+        ],
+        uploadDate: getPostPublishIso(post),
+        duration: `PT${Math.max(1, Math.round(post.video.durationSeconds))}S`,
+        contentUrl: post.video.src.startsWith("http")
+          ? post.video.src
+          : `${SITE_CONFIG.domain}${post.video.src}`,
+        embedUrl: post.video.youtubeUrl ?? `${SITE_CONFIG.domain}/blog/${post.slug}#video`,
+        inLanguage: "tr-TR",
+        publisher: {
+          "@type": "Organization",
+          name: SITE_CONFIG.name,
+          logo: { "@type": "ImageObject", url: `${SITE_CONFIG.domain}${SITE_CONFIG.logo}` },
+        },
+      }
+    : null;
+
   return (
     <>
       <JsonLd data={articleJsonLd} />
+      {videoJsonLd && <JsonLd data={videoJsonLd} />}
       <JsonLd
         data={getBreadcrumbJsonLd([
           { name: "Ana Sayfa", url: "/" },
@@ -165,7 +217,7 @@ export default async function BlogDetailPage({
               </span>
               <span className="inline-flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5 text-[#F7941D]" />
-                {formatTurkishDate(post.publishDate)}
+                {formatTurkishDateTime(post)}
               </span>
               <span className="inline-flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5 text-[#00B4D8]" />
@@ -211,45 +263,146 @@ export default async function BlogDetailPage({
             </p>
           </div>
 
+          {/* Multi-Speaker Video Block */}
+          {post.video && (
+            <section
+              id="video"
+              className="rounded-3xl overflow-hidden border border-slate-800 bg-[#071930] text-white shadow-xl"
+            >
+              <div className="p-5 sm:p-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#F7941D]">
+                    <PlayCircle className="w-4 h-4" />
+                    Konulu Video Sohbet • {Math.floor(post.video.durationSeconds / 60)}:
+                    {String(Math.round(post.video.durationSeconds % 60)).padStart(2, "0")}
+                  </div>
+                  <h2 className="text-lg sm:text-xl font-extrabold leading-snug">
+                    {post.video.title}
+                  </h2>
+                </div>
+                {post.video.verticalSrc && (
+                  <a
+                    href={post.video.verticalSrc}
+                    download
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white shrink-0 transition"
+                  >
+                    <Smartphone className="w-4 h-4 text-[#00B4D8]" />
+                    9:16 Reels / Shorts İndir
+                  </a>
+                )}
+              </div>
+
+              <div className="p-3 sm:p-4 bg-slate-950">
+                <video
+                  controls
+                  preload="metadata"
+                  poster={post.video.poster}
+                  className="w-full rounded-2xl aspect-video bg-black"
+                >
+                  <source src={post.video.src} type="video/mp4" />
+                  Tarayıcınız HTML5 video oynatmayı desteklemiyor.
+                </video>
+              </div>
+
+              <div className="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0B2545]/60">
+                <p className="text-xs text-slate-300 leading-relaxed max-w-xl">
+                  {post.video.description}
+                </p>
+                {post.video.speakers.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 mr-1">
+                      <Users className="w-3.5 h-3.5" /> Konuşmacılar:
+                    </span>
+                    {post.video.speakers.map((speaker) => (
+                      <span
+                        key={speaker}
+                        className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10 text-[11px] font-semibold text-white"
+                      >
+                        {speaker}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
           {/* Sections with Inline Images (Images 2 & 3) */}
           <div className="space-y-10">
-            {post.sections.map((sec) => (
-              <section key={sec.heading} className="space-y-4">
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B2545]">
-                  {sec.heading}
-                </h2>
-                {sec.paragraphs.map((p, idx) => (
-                  <p key={idx} className="text-base text-slate-700 leading-relaxed">
-                    {p}
-                  </p>
-                ))}
-                {sec.bullets && (
-                  <ul className="space-y-2.5 bg-slate-50 rounded-2xl p-5 border border-slate-200">
-                    {sec.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2.5 text-sm text-slate-700">
-                        <CheckCircle2 className="w-4 h-4 text-[#00B4D8] mt-0.5 shrink-0" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {sec.image && (
-                  <figure className="pt-2 space-y-2">
-                    <div className="rounded-3xl overflow-hidden border border-slate-200 bg-slate-50">
-                      <Image
-                        src={sec.image.src}
-                        alt={sec.image.alt}
-                        width={960}
-                        height={540}
-                        className="w-full h-auto object-cover"
-                      />
+            {post.sections.map((sec, secIdx) => (
+              <div key={sec.heading} className="space-y-10">
+                <section className="space-y-4">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B2545]">
+                    {sec.heading}
+                  </h2>
+                  {sec.paragraphs.map((p, idx) => (
+                    <RichTextParagraph
+                      key={idx}
+                      text={p}
+                      currentPath={`/blog/${post.slug}`}
+                      usedHrefs={usedHrefs}
+                    />
+                  ))}
+                  {sec.bullets && (
+                    <ul className="space-y-2.5 bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                      {sec.bullets.map((b) => (
+                        <li key={b} className="flex items-start gap-2.5 text-sm text-slate-700">
+                          <CheckCircle2 className="w-4 h-4 text-[#00B4D8] mt-0.5 shrink-0" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {sec.image && (
+                    <figure className="pt-2 space-y-2">
+                      <div className="rounded-3xl overflow-hidden border border-slate-200 bg-slate-50">
+                        <Image
+                          src={sec.image.src}
+                          alt={sec.image.alt}
+                          width={960}
+                          height={540}
+                          className="w-full h-auto object-cover"
+                        />
+                      </div>
+                      <figcaption className="text-xs text-slate-500 text-center">
+                        {sec.image.caption}
+                      </figcaption>
+                    </figure>
+                  )}
+                </section>
+
+                {secIdx === 1 && post.sections.length > 2 && (
+                  <div className="rounded-3xl lifego-navy-hero text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                    <div className="space-y-1.5 max-w-xl">
+                      <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#F7941D]">
+                        Hızlı Maliyet &amp; Cihaz Seçimi
+                      </div>
+                      <h3 className="text-lg sm:text-xl font-extrabold">
+                        Filonuz veya Aracınız İçin Tasarruf ve Paket Tutarı Hesaplayın
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-300">
+                        Araç sayınızı seçerek aylık yakıt tasarrufu ve 12 ay M2M dahil paket fiyatlarını saniyeler içinde görün.
+                      </p>
                     </div>
-                    <figcaption className="text-xs text-slate-500 text-center">
-                      {sec.image.caption}
-                    </figcaption>
-                  </figure>
+                    <div className="flex flex-wrap gap-3 shrink-0">
+                      <Link
+                        href="/fiyat-hesapla"
+                        className="px-4 py-2.5 rounded-xl lifego-gradient-bg text-white text-xs font-extrabold inline-flex items-center gap-1.5 hover:opacity-95 transition"
+                      >
+                        <Calculator className="w-4 h-4" />
+                        Filo &amp; Yakıt Tasarrufu Hesapla
+                      </Link>
+                      <Link
+                        href="/magaza"
+                        className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition"
+                      >
+                        <ShoppingBag className="w-4 h-4" />
+                        Cihazları İncele
+                      </Link>
+                    </div>
+                  </div>
                 )}
-              </section>
+              </div>
             ))}
           </div>
 
@@ -320,8 +473,42 @@ export default async function BlogDetailPage({
             ))}
           </div>
 
+          {/* 81 İl Yetkili Montaj Ağı Strip */}
+          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0B2545]">
+              <MapPin className="w-4 h-4 text-[#F7941D]" />
+              81 İl Yetkili Montaj Ağı
+            </div>
+            <p className="text-xs text-slate-600">
+              Yerinde montaj ve teknik destek için şehrinize özel araç takip sayfamızı inceleyin:
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { label: "İstanbul", href: "/iller/istanbul" },
+                { label: "Ankara", href: "/iller/ankara" },
+                { label: "İzmir", href: "/iller/izmir" },
+                { label: "Bursa", href: "/iller/bursa" },
+                { label: "Antalya", href: "/iller/antalya" },
+                { label: "Kocaeli", href: "/iller/kocaeli" },
+                { label: "Tüm İller", href: "/iller" },
+              ].map((cityLink) => (
+                <Link
+                  key={cityLink.href}
+                  href={cityLink.href}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                    cityLink.href === "/iller"
+                      ? "bg-[#0B2545] text-white hover:bg-[#00B4D8]"
+                      : "bg-white border border-slate-200 text-[#0B2545] hover:border-[#00B4D8] hover:text-[#00B4D8]"
+                  }`}
+                >
+                  {cityLink.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
           {/* CTA Quote Form */}
-          <div className="pt-6">
+          <div className="pt-4">
             <QuoteForm />
           </div>
 

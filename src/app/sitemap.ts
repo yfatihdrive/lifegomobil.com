@@ -3,7 +3,7 @@ import { SITE_CONFIG } from "@/lib/site";
 import { PRODUCTS } from "@/data/products";
 import { SECTORS } from "@/data/sectors";
 import { CITIES } from "@/data/cities";
-import { getPublishedPosts } from "@/lib/blog";
+import { getPublishedPosts, getPostPublishIso } from "@/lib/blog";
 
 export const dynamic = "force-dynamic";
 
@@ -88,7 +88,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Fresh posts (last 7 days) get higher priority and daily crawl frequency.
   const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
   const blogRoutes = getPublishedPosts().map((post) => {
-    const postDate = new Date(`${post.publishDate}T00:00:00+03:00`);
+    const postDate = new Date(getPostPublishIso(post));
     const isFresh = now.getTime() - postDate.getTime() <= sevenDaysMs;
     return {
       url: `${base}/blog/${post.slug}`,

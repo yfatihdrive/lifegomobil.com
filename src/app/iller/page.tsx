@@ -9,7 +9,7 @@ import QuoteForm from "@/components/QuoteForm";
 export const metadata: Metadata = {
   title: "81 İl Yetkili Montaj Ağı & Şehir Bazlı Araç Takip Hizmeti",
   description:
-    "İstanbul, Ankara, İzmir, Bursa, Antalya, Kocaeli, Adana, Gaziantep, Konya başta olmak üzere Türkiye'nin 81 ilinde 4G LTE araç takip cihazı montaj ve servis ağı.",
+    "İstanbul, Ankara, İzmir, Bursa, Antalya, Kocaeli, Adana, Gaziantep, Konya, Mersin, Kayseri, Eskişehir, Samsun, Muğla, Tekirdağ, Sakarya, Denizli ve Trabzon başta olmak üzere 81 ilde 4G LTE araç takip montaj ağı.",
   alternates: { canonical: "/iller" },
 };
 
@@ -101,13 +101,13 @@ export default function CitiesHubPage() {
             <div className="lg:col-span-6 space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#00B4D8]">
                 <ShieldCheck className="w-4 h-4" />
-                Diğer 72 İlde Aynı Gün Kargo &amp; Servis Koordinasyonu
+                Diğer 63 İlde Aynı Gün Kargo &amp; Servis Koordinasyonu
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B2545]">
                 Farklı Bir İlde misiniz?
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Yukarıdaki öncelikli büyükşehirlerin dışındaki tüm illerimizde de anlaşmalı yetkili
+                Yukarıdaki 18 öncelikli büyükşehir ve sanayi/marina merkezimizin dışındaki tüm illerimizde de anlaşmalı yetkili
                 oto elektrik servis ağımızla montaj planlıyoruz. Kablosuz LG-500 veya tak-çalıştır
                 LG-110 OBD siparişleriniz ise Türkiye&apos;nin her noktasına ücretsiz kargo ile
                 1–3 iş gününde teslim edilir.

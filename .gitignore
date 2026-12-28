@@ -44,6 +44,8 @@ next-env.d.ts
 data/leads.json
 data/orders.json
 data/indexing-log.json
+data/blog-automation/tmp/
+data/blog-automation/originals/
 
 # local reference playbooks
 kaynak/

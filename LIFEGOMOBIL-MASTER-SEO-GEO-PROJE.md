@@ -150,13 +150,18 @@
   - OBD araç takip garantiyi bozar mı & DTC arıza kodu okuma
   - CAN-Bus yakıt takibi ile %22 filo tasarrufu
   - Karavan yaşam aküsü ve Avrupa roaming GPS rehberi
-- [ ] (Canlıda otomasyon) Günlük yeni makale sonrası GitHub Actions / Vercel Cron ile `scripts/notify-instant-indexing.mjs` tetiklenmesi.
+- [x] (Canlıda otomasyon) Günlük yeni makale sonrası GitHub Actions ile `scripts/notify-instant-indexing.mjs` tetiklenmesi (`.github/workflows/daily-indexing.yml` eklendi).
+- [x] **Faz 4.1 — İçerik & İç Link Genişlemesi (33 Makale + Contextual Engine):**
+  - `src/data/blog-posts-part4.ts` ile `2026-12-28` – `2027-01-06` arası günlük otomatik yayınlanacak **10 yüksek ticari niyetli makale** eklendi (`src/lib/blog.ts` → toplam 33 makale).
+  - `src/lib/contextual-links.ts` + `src/components/RichTextParagraph.tsx` ile paragraf içi otomatik iç link motoru, makale ortası `/fiyat-hesapla` & `/magaza` CTA bandı, kategori/anahtar kelime uyumlu ilgili yazı algoritması ve il/ürün çapraz link ağı devreye alındı.
+- [x] (Canlıda) `next.config.ts` içinde `images.unoptimized` yalnızca `NEXT_IMAGE_UNOPTIMIZED=true` olduğunda açılacak şekilde ayarlandı (varsayılan olarak AVIF/WebP optimizasyonu aktif).
 
 ---
 
-## Faz 5 — Programatik Yerel SEO (81 İl Yetkili Montaj Ağı) (TAMAMLANDI)
+## Faz 5 — Programatik Yerel SEO (81 İl Yetkili Montaj Ağı) (TAMAMLANDI — 18 Öncelikli İl)
 
-- [x] `src/data/cities.ts`, `/iller` hub sayfası ve **9 öncelikli büyükşehir** sayfası (`/iller/istanbul`, `ankara`, `izmir`, `bursa`, `antalya`, `kocaeli`, `adana`, `gaziantep`, `konya`) özgün ilçe/OSB/sektör içerikleri ve `Service` + `FAQPage` JSON-LD şemalarıyla oluşturuldu.
+- [x] `src/data/cities.ts`, `/iller` hub sayfası ve **18 öncelikli büyükşehir/sanayi/marina merkezi** sayfası (`/iller/istanbul`, `ankara`, `izmir`, `bursa`, `antalya`, `kocaeli`, `adana`, `gaziantep`, `konya`, `mersin`, `kayseri`, `eskisehir`, `samsun`, `mugla`, `tekirdag`, `sakarya`, `denizli`, `trabzon`) özgün ilçe/OSB/sektör içerikleri, faydalı rehber blokları ve `Service` + `FAQPage` JSON-LD şemalarıyla oluşturuldu.
+- [x] `DIS-LINK-VE-OTORITE-REHBERI.md` ile dış link, GBP/Bing/Apple/Yandex NAP kiti, B2B partner outreach şablonları ve aylık GSC striking-distance rutini hazırlandı.
 
 ---
 

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { CheckCircle2, ShieldCheck, Phone, MessageCircle, ArrowLeft } from "lucide-react";
+import { CheckCircle2, ShieldCheck, Phone, MessageCircle, ArrowLeft, BookOpen, Calculator, MapPin, ArrowRight } from "lucide-react";
 import { PRODUCTS, getProductBySlug } from "@/data/products";
+import { getPublishedPosts } from "@/lib/blog";
 import {
   SITE_CONFIG,
   buildWhatsappUrl,
@@ -76,6 +77,25 @@ export default async function ProductDetailPage({
   };
 
   const related = PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 3);
+  const productTokens = `${product.shortTitle} ${product.categoryLabel} ${product.code}`
+    .toLocaleLowerCase("tr-TR")
+    .split(/[^a-z0-9çğıöşü]+/)
+    .filter((t) => t.length >= 3);
+  const relatedGuides = getPublishedPosts()
+    .map((post) => {
+      const haystack = `${post.title} ${post.category} ${post.keywords.join(" ")}`.toLocaleLowerCase("tr-TR");
+      const score = productTokens.reduce((acc, tok) => (haystack.includes(tok) ? acc + 1 : acc), 0);
+      return { post, score };
+    })
+    .sort((a, b) =>
+      b.score !== a.score
+        ? b.score - a.score
+        : a.post.publishDate < b.post.publishDate
+          ? 1
+          : -1
+    )
+    .slice(0, 3)
+    .map((item) => item.post);
 
   return (
     <>
@@ -214,6 +234,68 @@ export default async function ProductDetailPage({
 
           <div className="lg:col-span-5">
             <QuoteForm defaultType={product.shortTitle} />
+          </div>
+        </div>
+      </section>
+
+      {/* Related Guides & Tools */}
+      <section className="py-12 bg-white border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#00B4D8] mb-1">
+                <BookOpen className="w-4 h-4" />
+                Bilgi &amp; Planlama
+              </div>
+              <h2 className="text-2xl font-extrabold text-[#0B2545]">
+                İlgili Rehberler &amp; Hesaplama Araçları
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/fiyat-hesapla"
+                className="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-bold text-[#0B2545] hover:border-[#00B4D8] inline-flex items-center gap-1.5 transition"
+              >
+                <Calculator className="w-3.5 h-3.5 text-[#00B4D8]" />
+                Fiyat Hesaplayıcı
+              </Link>
+              <Link
+                href="/arac-takip-sistemi-fiyatlari"
+                className="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#0B2545] hover:border-[#00B4D8] transition"
+              >
+                Paket Fiyatları
+              </Link>
+              <Link
+                href="/iller"
+                className="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#0B2545] hover:border-[#00B4D8] inline-flex items-center gap-1.5 transition"
+              >
+                <MapPin className="w-3.5 h-3.5 text-[#F7941D]" />
+                81 İl Montaj Ağı
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {relatedGuides.map((guide) => (
+              <Link
+                key={guide.slug}
+                href={`/blog/${guide.slug}`}
+                className="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-[#00B4D8] hover:bg-white transition flex flex-col justify-between gap-3"
+              >
+                <div className="space-y-2">
+                  <div className="text-[11px] font-bold text-[#00B4D8] uppercase">
+                    {guide.category}
+                  </div>
+                  <h3 className="font-extrabold text-sm text-[#0B2545] leading-snug line-clamp-2">
+                    {guide.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 line-clamp-2">{guide.excerpt}</p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0B2545]">
+                  Rehberi Oku <ArrowRight className="w-3.5 h-3.5 text-[#00B4D8]" />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

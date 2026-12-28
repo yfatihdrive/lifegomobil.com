@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Calendar, CheckCircle2, Clock, Eye, Image as ImageIcon } from "lucide-react";
+import { Calendar, CheckCircle2, Clock, Eye, Image as ImageIcon, PlayCircle } from "lucide-react";
 import {
-  ALL_BLOG_POSTS,
+  getAllBlogPosts,
   isPostPublished,
   formatTurkishDate,
+  formatTurkishDateTime,
+  getPostPublishTimestamp,
+  countPostImages,
   estimateWordCount,
   getTodayIstanbulISO,
 } from "@/lib/blog";
@@ -20,8 +23,8 @@ export const metadata: Metadata = {
 
 export default function PublishSchedulePage() {
   const todayISO = getTodayIstanbulISO();
-  const sortedAsc = [...ALL_BLOG_POSTS].sort((a, b) =>
-    a.publishDate < b.publishDate ? -1 : 1
+  const sortedAsc = [...getAllBlogPosts()].sort(
+    (a, b) => getPostPublishTimestamp(a) - getPostPublishTimestamp(b)
   );
 
   return (
@@ -60,12 +63,13 @@ export default function PublishSchedulePage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {sortedAsc.map((post) => {
-                    const live = isPostPublished(post, todayISO);
+                    const live = isPostPublished(post);
                     const words = estimateWordCount(post);
+                    const imgCount = countPostImages(post);
                     return (
                       <tr key={post.slug} className="hover:bg-slate-50/80 transition">
                         <td className="px-5 py-4 whitespace-nowrap font-bold text-[#0B2545]">
-                          {formatTurkishDate(post.publishDate)}
+                          {formatTurkishDateTime(post)}
                         </td>
                         <td className="px-5 py-4 whitespace-nowrap">
                           {live ? (
@@ -94,8 +98,13 @@ export default function PublishSchedulePage() {
                         <td className="px-5 py-4 whitespace-nowrap text-xs text-slate-600">
                           <div>~{words} kelime</div>
                           <div className="inline-flex items-center gap-1 text-[#00B4D8] font-semibold mt-0.5">
-                            <ImageIcon className="w-3.5 h-3.5" /> 3 Özgün Görsel
+                            <ImageIcon className="w-3.5 h-3.5" /> {imgCount} Özgün Görsel
                           </div>
+                          {post.video && (
+                            <div className="inline-flex items-center gap-1 text-rose-600 font-semibold mt-0.5 ml-2">
+                              <PlayCircle className="w-3.5 h-3.5" /> Video
+                            </div>
+                          )}
                         </td>
                         <td className="px-5 py-4 whitespace-nowrap text-right">
                           <Link

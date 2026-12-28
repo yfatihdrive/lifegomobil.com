@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Calendar, Clock, ArrowRight, Sparkles } from "lucide-react";
+import { Calendar, Clock, ArrowRight, Sparkles, PlayCircle } from "lucide-react";
 import {
   getPublishedPosts,
   getScheduledPosts,
-  formatTurkishDate,
+  formatTurkishDateTime,
   estimateWordCount,
+  countPostImages,
 } from "@/lib/blog";
 import { getBreadcrumbJsonLd } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
@@ -101,10 +102,17 @@ export default function BlogIndexPage() {
                 <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between text-xs text-slate-500">
-                      <span className="font-bold text-[#00B4D8]">{post.category}</span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-[#00B4D8]">{post.category}</span>
+                        {post.video && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-extrabold">
+                            <PlayCircle className="w-3 h-3" /> Video
+                          </span>
+                        )}
+                      </div>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" />
-                        {formatTurkishDate(post.publishDate)}
+                        {formatTurkishDateTime(post)}
                       </span>
                     </div>
                     <h2 className="text-xl font-extrabold text-[#0B2545] leading-snug">
@@ -116,7 +124,8 @@ export default function BlogIndexPage() {
                   </div>
                   <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                     <span className="text-xs text-slate-400 font-medium">
-                      ~{estimateWordCount(post)} kelime • 3 görsel
+                      ~{estimateWordCount(post)} kelime • {countPostImages(post)} görsel
+                      {post.video ? " • Video" : ""}
                     </span>
                     <Link
                       href={`/blog/${post.slug}`}

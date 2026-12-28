@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from "@/lib/site";
-import { getPublishedPosts } from "@/lib/blog";
+import { getPublishedPosts, getPostPublishIso } from "@/lib/blog";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +13,7 @@ export async function GET() {
       <title><![CDATA[${post.title}]]></title>
       <link>${SITE_CONFIG.domain}/blog/${post.slug}</link>
       <guid isPermaLink="true">${SITE_CONFIG.domain}/blog/${post.slug}</guid>
-      <pubDate>${new Date(`${post.publishDate}T00:00:00+03:00`).toUTCString()}</pubDate>
+      <pubDate>${new Date(getPostPublishIso(post)).toUTCString()}</pubDate>
       <description><![CDATA[${post.excerpt}]]></description>
       <category><![CDATA[${post.category}]]></category>
     </item>`

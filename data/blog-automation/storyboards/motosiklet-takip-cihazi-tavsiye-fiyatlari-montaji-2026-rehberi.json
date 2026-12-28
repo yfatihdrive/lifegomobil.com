@@ -1,0 +1,132 @@
+{
+  "slug": "motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi",
+  "title": "Motosiklet Takip Cihazı Rehberi 2026: Tavsiye, Fiyatlar, Kablosuz vs Kablolu ve Gizli Montaj",
+  "shortTitle": "Motosiklet Takip Cihazı 2026 Rehberi",
+  "imagePool": [
+    "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/01-cover-motosiklet-takip.jpg",
+    "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/02-ip67-gps-cihaz-detay.jpg",
+    "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/03-gizli-montaj-teknisyen.jpg",
+    "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/04-mobil-uygulama-harita.jpg",
+    "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/05-kablosuz-miknatisli-karsilastirma.jpg",
+    "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/06-gece-guvenlik-park.jpg",
+    "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/07-suruculer-sohbet-istanbul.jpg"
+  ],
+  "speakers": [
+    {
+      "id": "emel",
+      "name": "Emel",
+      "role": "İçerik Editörü",
+      "voice": "tr-TR-EmelNeural",
+      "rate": "+2%",
+      "pitch": "+0Hz",
+      "color": "#00B4D8",
+      "eqFilter": "equalizer=f=3200:t=q:w=1.2:g=1.2"
+    },
+    {
+      "id": "ahmet",
+      "name": "Ahmet",
+      "role": "GPS Mühendisi",
+      "voice": "tr-TR-AhmetNeural",
+      "rate": "+0%",
+      "pitch": "-2Hz",
+      "color": "#F7941D",
+      "eqFilter": "equalizer=f=220:t=q:w=1.0:g=1.5,equalizer=f=2800:t=q:w=1.2:g=1.0"
+    },
+    {
+      "id": "kerem",
+      "name": "Kerem",
+      "role": "Motosiklet Sürücüsü",
+      "voice": "tr-TR-AhmetNeural",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "color": "#10B981",
+      "eqFilter": "equalizer=f=1000:t=q:w=1.3:g=1.2,equalizer=f=3600:t=q:w=1.0:g=1.4"
+    }
+  ],
+  "scenes": [
+    {
+      "speakerId": "emel",
+      "image": "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/01-cover-motosiklet-takip.jpg",
+      "motion": "zoom-in",
+      "includeInShorts": true,
+      "text": "Merhaba! İstanbul sokaklarında motosiklet hırsızlığı her yıl artarken, doğru motosiklet takip cihazı seçmek hayat kurtarıyor. Bugün GPS mühendisi Ahmet ve uzun yol sürücüsü Kerem ile 2026 rehberini konuşuyoruz."
+    },
+    {
+      "speakerId": "kerem",
+      "image": "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/07-suruculer-sohbet-istanbul.jpg",
+      "motion": "pan-right",
+      "includeInShorts": true,
+      "text": "Benim en çok merak ettiğim şey şu: İnternette çok ucuza satılan takip cihazları var. Gerçekten işe yarıyorlar mı, yoksa altı ay sonra şebekeden mi düşüyorlar?"
+    },
+    {
+      "speakerId": "ahmet",
+      "image": "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/02-ip67-gps-cihaz-detay.jpg",
+      "motion": "zoom-out",
+      "includeInShorts": true,
+      "text": "Harika bir soru Kerem. Ucuz pazaryeri cihazlarının çoğu ya eski 2G modül kullanıyor ya da BTK IMEI kaydı olmadığı için birkaç ay sonra kapanıyor. Üstelik su geçirmezlik sertifikası yoksa ilk yağmurda arıza veriyor."
+    },
+    {
+      "speakerId": "emel",
+      "image": "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/05-kablosuz-miknatisli-karsilastirma.jpg",
+      "motion": "pan-left",
+      "includeInShorts": true,
+      "text": "Peki kullanıcılar en çok kablolu mu yoksa kablosuz mıknatıslı model mi tercih etmeli? Fiyat farkına değer mi?"
+    },
+    {
+      "speakerId": "ahmet",
+      "image": "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/05-kablosuz-miknatisli-karsilastirma.jpg",
+      "motion": "zoom-in",
+      "includeInShorts": true,
+      "text": "Aktif kullandığınız motosiklette kesinlikle 4G LTE kablolu model öneriyoruz. Çünkü uzaktan motor blokaj ve çekici eğim alarmı verir, şarj derdi yoktur. Kablosuz bataryalı model ise yedek ikinci katman koruma için idealdir."
+    },
+    {
+      "speakerId": "kerem",
+      "image": "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/03-gizli-montaj-teknisyen.jpg",
+      "motion": "zoom-in-top",
+      "includeInShorts": true,
+      "text": "Peki ya motosikletin aküsü? Ben haftada bazen beş altı gün motoru garajda bırakıyorum. Aküyü bitirme riski var mı?"
+    },
+    {
+      "speakerId": "ahmet",
+      "image": "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/03-gizli-montaj-teknisyen.jpg",
+      "motion": "pan-right",
+      "includeInShorts": true,
+      "text": "Hayır. Kaliteli IP67 motosiklet cihazları kontak kapandığında derin uyku moduna geçer ve sadece iki ila üç miliamper çeker. Yani sağlıklı bir motosiklet aküsünü haftalarca beklese bile bitirmez."
+    },
+    {
+      "speakerId": "emel",
+      "image": "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/04-mobil-uygulama-harita.jpg",
+      "motion": "zoom-in",
+      "includeInShorts": true,
+      "text": "Android ve iOS uygulaması üzerinden neler görülebiliyor? Bir hırsızlık anında sürücüye nasıl bir uyarı geliyor?"
+    },
+    {
+      "speakerId": "ahmet",
+      "image": "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/04-mobil-uygulama-harita.jpg",
+      "motion": "zoom-out",
+      "includeInShorts": false,
+      "text": "Motosikletiniz park halindeyken bir santimetre sarsılsa, dik konuma alınsa veya kontağı zorlansa telefonunuza anında sesli bildirim düşer. Canlı haritada rotayı bir iki metre hassasiyetle izleyip tek dokunuşla motor blokajını devreye alabilirsiniz."
+    },
+    {
+      "speakerId": "kerem",
+      "image": "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/06-gece-guvenlik-park.jpg",
+      "motion": "pan-left",
+      "includeInShorts": false,
+      "text": "Özellikle gece sokakta park edenler için bu büyük rahatlık. Fiyatlar 2026'da ne seviyede? İlk yıl sonrası gizli ücret çıkıyor mu?"
+    },
+    {
+      "speakerId": "emel",
+      "image": "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/06-gece-guvenlik-park.jpg",
+      "motion": "zoom-in",
+      "includeInShorts": false,
+      "text": "LifeGO LG-200 Moto paketi 2026 yılında ilk on iki ay M2M data hattı ve Türkçe mobil uygulama dahil 2.390 TL'den başlıyor. Cihaz tamamen size ait, zorunlu taahhüt yok ve iki yıl birebir değişim garantisi sunuluyor."
+    },
+    {
+      "speakerId": "emel",
+      "image": "public/images/blog/motosiklet-takip-cihazi-tavsiye-fiyatlari-montaji-2026-rehberi/01-cover-motosiklet-takip.jpg",
+      "motion": "zoom-out",
+      "includeInShorts": true,
+      "text": "Detaylı karşılaştırma tabloları, montaj ipuçları ve yetkili servis bilgileri için lifegomobil nokta com blog rehberimizi ziyaret etmeyi ve kanalımıza abone olmayı unutmayın!"
+    }
+  ]
+}

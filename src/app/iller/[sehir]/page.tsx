@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { MapPin, Clock, CheckCircle2, ArrowLeft, ArrowRight, Phone } from "lucide-react";
+import { MapPin, Clock, CheckCircle2, ArrowLeft, ArrowRight, Phone, Calculator, ShieldCheck, BookOpen } from "lucide-react";
 import { CITIES, getCityBySlug } from "@/data/cities";
 import { PRODUCTS } from "@/data/products";
+import { getPublishedPosts } from "@/lib/blog";
 import { SITE_CONFIG, getBreadcrumbJsonLd, getFaqJsonLd } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import QuoteForm from "@/components/QuoteForm";
@@ -39,7 +40,8 @@ export default async function CityDetailPage({
   if (!city) notFound();
 
   const recProducts = PRODUCTS.filter((p) => city.recommendedSlugs.includes(p.slug));
-  const otherCities = CITIES.filter((c) => c.slug !== city.slug).slice(0, 6);
+  const otherCities = CITIES.filter((c) => c.slug !== city.slug).slice(0, 8);
+  const cityGuides = getPublishedPosts().slice(0, 3);
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -180,6 +182,60 @@ export default async function CityDetailPage({
                       </span>
                     </div>
                   </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Useful Guides & Calculation */}
+          <div className="p-7 rounded-3xl bg-slate-50 border border-slate-200 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#00B4D8]">
+                  <BookOpen className="w-4 h-4" />
+                  Planlama &amp; Bilgi Merkezi
+                </div>
+                <h2 className="text-xl font-extrabold text-[#0B2545] mt-1">
+                  Faydalı Rehberler &amp; Hesaplama
+                </h2>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href="/fiyat-hesapla"
+                  className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#00B4D8] text-xs font-bold text-[#0B2545] inline-flex items-center gap-1.5 transition"
+                >
+                  <Calculator className="w-3.5 h-3.5 text-[#00B4D8]" />
+                  Fiyat Hesaplayıcı
+                </Link>
+                <Link
+                  href="/arac-takip-sistemi-fiyatlari"
+                  className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#00B4D8] text-xs font-bold text-[#0B2545] transition"
+                >
+                  Araç Takip Fiyatları
+                </Link>
+                <Link
+                  href="/btk-ve-kvkk-dogrulama"
+                  className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#00B4D8] text-xs font-bold text-[#0B2545] inline-flex items-center gap-1.5 transition"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  BTK &amp; KVKK Doğrulama
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {cityGuides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/blog/${guide.slug}`}
+                  className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#00B4D8] transition space-y-1.5"
+                >
+                  <div className="text-[11px] font-bold text-[#00B4D8] uppercase">
+                    {guide.category}
+                  </div>
+                  <h3 className="font-bold text-sm text-[#0B2545] line-clamp-2 leading-snug">
+                    {guide.title}
+                  </h3>
                 </Link>
               ))}
             </div>

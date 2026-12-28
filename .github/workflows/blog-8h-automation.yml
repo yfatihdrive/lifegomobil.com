@@ -1,0 +1,79 @@
+name: Blog 8-Hour Content, Video & Social Automation
+
+# Kullanıcı onayı ile AKTİF EDİLDİ (2026-12-28).
+# 05:00 UTC = 08:00 TR | 13:00 UTC = 16:00 TR | 21:00 UTC = 00:00 TR
+# Günde 3 adet (8 saatte bir), toplam 1.000 özgün makale + logolu 5-10 görsel + 16:9 & 9:16 video + sosyal medya paylaşımı.
+on:
+  schedule:
+    - cron: "0 5,13,21 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (yalnızca sıradaki konuyu göster)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-next-slot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python & edge-tts
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg, fonts and edge-tts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
+          pip install edge-tts
+
+      - name: Run next 8-hour FREE slot (Article + Branded Images + Realistic Videos + Social + Indexing)
+        env:
+          # %100 Ücretsiz Metin/Senaryo Sırası: Gemini Free -> Groq Free -> Pollinations (key yok)
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          # %100 Ücretsiz Görsel Sırası: Cloudflare Workers AI Free -> Pollinations (key yok, 50s/görsel)
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # Ücretsiz Sosyal Medya API'leri
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          INSTAGRAM_BUSINESS_ID: ${{ secrets.INSTAGRAM_BUSINESS_ID }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            node scripts/blog-automation/run-next-slot.mjs --dry-run
+          else
+            node scripts/blog-automation/run-next-slot.mjs
+          fi
+
+      - name: Commit and push generated article, branded images and videos
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "LifeGO Blog Automation"
+          git config user.email "lifegomobilcom@gmail.com"
+          git add data/blog-posts/ data/blog-automation/keyword-plan-1000.json data/blog-automation/social-kits/ data/blog-automation/video-meta/ data/blog-automation/storyboards/ data/blog-automation/social-publish-log.json public/images/blog/ 2>/dev/null || true
+          find public/videos/blog -name "*.mp4" -size -45M -exec git add {} + 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No new changes to commit."
+          else
+            git commit -m "chore(blog): publish scheduled 8h article, branded images & video"
+            git push
+          fi

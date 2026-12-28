@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    unoptimized: true,
+    unoptimized: process.env.NEXT_IMAGE_UNOPTIMIZED === "true",
     formats: ["image/avif", "image/webp"],
     dangerouslyAllowSVG: true,
   },

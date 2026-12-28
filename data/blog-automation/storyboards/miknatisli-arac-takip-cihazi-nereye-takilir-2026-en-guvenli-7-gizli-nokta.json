@@ -1,0 +1,117 @@
+{
+  "slug": "miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta",
+  "title": "Mıknatıslı Araç Takip Cihazı Nereye Takılır? 2026 En Güvenli 7 Gizli Nokta",
+  "shortTitle": "Mıknatıslı Araç Takip Nereye Takılır?",
+  "imagePool": [
+    "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/01-cover-miknatisli-arac-takip.jpg",
+    "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/02-miknatisli-gps-cihaz-yakin-cekim.jpg",
+    "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/03-arac-alti-sasi-montaj.jpg",
+    "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/04-bagaj-ve-koltuk-alti-gizli-nokta.jpg",
+    "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/05-mobil-uygulama-batarya-konum.jpg",
+    "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/06-ticari-arac-dorse-guvenlik.jpg"
+  ],
+  "speakers": [
+    {
+      "id": "emel",
+      "name": "Emel",
+      "role": "İçerik Editörü",
+      "voice": "tr-TR-EmelNeural",
+      "rate": "+2%",
+      "pitch": "+0Hz",
+      "color": "#00B4D8",
+      "eqFilter": "equalizer=f=3200:t=q:w=1.2:g=1.2"
+    },
+    {
+      "id": "ahmet",
+      "name": "Ahmet",
+      "role": "GPS Mühendisi",
+      "voice": "tr-TR-AhmetNeural",
+      "rate": "+0%",
+      "pitch": "-2Hz",
+      "color": "#F7941D",
+      "eqFilter": "equalizer=f=220:t=q:w=1.0:g=1.5,equalizer=f=2800:t=q:w=1.2:g=1.0"
+    },
+    {
+      "id": "kerem",
+      "name": "Kerem",
+      "role": "Filo & Güvenlik Uzmanı",
+      "voice": "tr-TR-AhmetNeural",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "color": "#10B981",
+      "eqFilter": "equalizer=f=1000:t=q:w=1.3:g=1.2,equalizer=f=3600:t=q:w=1.0:g=1.4"
+    }
+  ],
+  "scenes": [
+    {
+      "speakerId": "emel",
+      "image": "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/01-cover-miknatisli-arac-takip.jpg",
+      "motion": "zoom-in",
+      "includeInShorts": true,
+      "text": "Merhaba! Kablo kesmeden saniyeler içinde araca yerleştirilen mıknatıslı GPS takip cihazı nereye takılır? Bugün GPS mühendisi Ahmet ve filo uzmanı Kerem ile en güvenli yedi gizli noktayı inceliyoruz."
+    },
+    {
+      "speakerId": "kerem",
+      "image": "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/02-miknatisli-gps-cihaz-yakin-cekim.jpg",
+      "motion": "pan-right",
+      "includeInShorts": true,
+      "text": "Kullanıcıların yaptığı en büyük hata cihazı doğrudan torpido gözüne veya ön koltuk altına açıkça bırakmak. Böyle olunca hem kolay fark edilir hem de sinyal kaybı yaşanabilir."
+    },
+    {
+      "speakerId": "ahmet",
+      "image": "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/03-arac-alti-sasi-montaj.jpg",
+      "motion": "zoom-out",
+      "includeInShorts": true,
+      "text": "Kesinlikle doğru. Güçlü neodyum mıknatıslı ve IP67 su geçirmez bir cihazı aracın dış altında temiz şasi rayına veya arka tampon içi metal kirişe sabitlediğinizde dışarıdan görünmez ve çok sağlam tutunur."
+    },
+    {
+      "speakerId": "emel",
+      "image": "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/04-bagaj-ve-koltuk-alti-gizli-nokta.jpg",
+      "motion": "pan-left",
+      "includeInShorts": true,
+      "text": "Peki araç içini tercih edenler için en güvenli ve GPS sinyali güçlü noktalar hangileri?"
+    },
+    {
+      "speakerId": "ahmet",
+      "image": "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/04-bagaj-ve-koltuk-alti-gizli-nokta.jpg",
+      "motion": "zoom-in",
+      "includeInShorts": false,
+      "text": "Bagaj yan döşeme boşluğu, yedek lastik havuzu kenarı, arka pandizot altı ve koltuk rayının metal iç kısmı hem uydu sinyali açısından temizdir hem de hırsızın aklına ilk gelmeyen bölgelerdir."
+    },
+    {
+      "speakerId": "kerem",
+      "image": "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/06-ticari-arac-dorse-guvenlik.jpg",
+      "motion": "pan-right",
+      "includeInShorts": false,
+      "text": "Ticari filolarda, dorse ve çekicilerde ise şasi üzerine takılan bataryalı model elektrik bağlantısı gerektirmediği için araçtan araca dakikalar içinde aktarılabiliyor."
+    },
+    {
+      "speakerId": "emel",
+      "image": "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/03-arac-alti-sasi-montaj.jpg",
+      "motion": "zoom-in-top",
+      "includeInShorts": false,
+      "text": "Kaçınılması gereken tehlikeli noktalar var mı Ahmet?"
+    },
+    {
+      "speakerId": "ahmet",
+      "image": "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/02-miknatisli-gps-cihaz-yakin-cekim.jpg",
+      "motion": "zoom-out",
+      "includeInShorts": false,
+      "text": "Egzoz borusu, katalitik konvertör ve motor bloğu çevresindeki aşırı sıcak alanlardan uzak durulmalı. Ayrıca cihazı kalın çelik kasanın tamamen içine kapatmak GPS sinyalini zayıflatır."
+    },
+    {
+      "speakerId": "kerem",
+      "image": "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/05-mobil-uygulama-batarya-konum.jpg",
+      "motion": "pan-left",
+      "includeInShorts": false,
+      "text": "Batarya ömrü de çok soruluyor. LifeGO LG-500 akıllı uyku modunda doksan güne kadar bekleme sunuyor ve sökülme ya da düşük pil durumunda telefona anında alarm gönderiyor."
+    },
+    {
+      "speakerId": "emel",
+      "image": "public/images/blog/miknatisli-arac-takip-cihazi-nereye-takilir-2026-en-guvenli-7-gizli-nokta/01-cover-miknatisli-arac-takip.jpg",
+      "motion": "zoom-in",
+      "includeInShorts": false,
+      "text": "Yedi gizli montaj noktası, fiyatlar ve KVKK rehberinin tamamı için lifegomobil nokta com blog sayfamızı ziyaret edin ve kanalımıza abone olmayı unutmayın!"
+    }
+  ]
+}

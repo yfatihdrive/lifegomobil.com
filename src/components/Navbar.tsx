@@ -98,8 +98,8 @@ export default function Navbar() {
           <Image
             src="/images/lifegomobil-logo.png"
             alt="LifeGO mobil Araç Takip Sistemleri Logo"
-            width={240}
-            height={60}
+            width={220}
+            height={80}
             priority
             className="h-11 sm:h-13 w-auto object-contain"
           />
